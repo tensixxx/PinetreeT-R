@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pinetree Truth & Reconciliation Contest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --accent: #e06c2a;
+      --accent-soft: #ffe3d1;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-subtle: #e5e7eb;
+      --nav-height: 64px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #fef3c7 0, #f5f5f7 36%, #e5e7eb 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Nav */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 245, 247, 0.85);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 40%;
+      background: linear-gradient(135deg, #f97316, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #111827;
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus::after {
+      width: 100%;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: #111827;
+      margin: 4px 0;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: rgba(254, 243, 199, 0.7);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #92400e;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-pill strong {
+      color: #111827;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: var(--accent);
+      color: #111827;
+      box-shadow: 0 10px 30px rgba(251, 146, 60, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(248, 113, 22, 0.48);
+      background: #fb923c;
+    }
+
+    .btn-outline {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(209, 213, 219, 1);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(228, 228, 231, 0.8);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-list {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      list-style: none;
+      margin-top: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.2rem 1rem;
+    }
+
+    .hero-card-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 3rem 0;
+    }
+
+    section:nth-of-type(odd) .section-inner {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .section-inner {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.8rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #6b7280;
+      letter-spacing: 0.08em;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* About section */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .about-block + .about-block {
+      margin-top: 1.25rem;
+    }
+
+    .about-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .about-block p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-list {
+      margin-top: 0.3rem;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-list li + li {
+      margin-top: 0.15rem;
+    }
+
+    .deadline-card {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      font-size: 0.9rem;
+    }
+
+    .deadline-card span {
+      font-weight: 500;
+    }
+
+    .rules-list {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 1.1rem;
+    }
+
+    .rules-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Submissions */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 1.2rem 1.2rem 1.1rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .card-footer small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery */
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 2rem;
+    }
+
+    .meta-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-block + .meta-block {
+      margin-top: 1.1rem;
+    }
+
+    .meta-block p,
+    .meta-block ul {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .meta-block ul {
+      padding-left: 1.1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #e5e7eb;
+      min-height: 120px;
+    }
+
+    .gallery-item span {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.6rem;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f9fafb;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Contact */
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .contact-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 1rem 1rem 0.9rem;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .contact-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-tag {
+      display: inline-flex;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #e5e7eb;
+      color: #374151;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-email a {
+      font-size: 0.86rem;
+      color: #2563eb;
+      word-break: break-all;
+    }
+
+    /* Blog */
+
+    .blog-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .blog-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      font-size: 0.87rem;
+    }
+
+    .blog-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .blog-card time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Footer */
+
+    .footer {
+      margin-top: 2.5rem;
+      padding: 1.8rem 0 2.2rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.92);
+      color: #e5e7eb;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-brand {
+      font-weight: 500;
+    }
+
+    .footer-ack {
+      max-width: 50rem;
+      color: #d1d5db;
+      font-size: 0.84rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .about-grid,
+      .gallery-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cards-grid,
+      .contacts-grid,
+      .blog-list,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        padding: 0.8rem 1.5rem 1rem;
+        background: rgba(245, 245, 247, 0.98);
+        border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+      }
+
+      .nav-mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-inner {
+        padding: 1.5rem 1.2rem;
+      }
+      .cards-grid,
+      .contacts-grid,
+      .blog-list,
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="nav-logo">
+          <div class="nav-pill">PT</div>
+          <div>
+            <div style="font-size: 0.75rem; color:#6b7280;">Pinetree Secondary School</div>
+            <div>Truth &amp; Reconciliation Contest</div>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-mobile-toggle" aria-label="Toggle navigation" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+          </button>
+          <div id="nav-links" class="nav-links">
+            <a href="#about">About</a>
+            <a href="#submissions">Submissions</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="#blog">Blog</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="badge">
+                <span class="badge-dot"></span>
+                Pinetree Truth &amp; Reconciliation Art &amp; Writing Contest
+              </div>
+              <h1 class="hero-title">
+                Student art &amp; writing in support of Truth and Reconciliation.
+              </h1>
+              <p class="hero-subtitle">
+                A school-wide contest inviting Pinetree students to reflect on Truth and Reconciliation in Canada through visual art and writing.
+              </p>
+              <div class="hero-meta">
+                <div class="hero-pill">
+                  <strong>Deadline</strong>
+                  <span>June&nbsp;6, 2025 &middot; 11:59&nbsp;PM</span>
+                </div>
+                <div class="hero-pill">
+                  <strong>Formats</strong>
+                  <span>Art &amp; Writing</span>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="#submissions" class="btn">Submit your work</a>
+                <a href="#gallery" class="btn btn-outline">View past gallery</a>
+              </div>
+              <div class="hero-note">
+                Questions about topics or cultural sensitivity? Please speak with a teacher
+                or contact the organizers listed on this page.
+              </div>
+            </div>
+            <aside class="hero-card">
+              <div>
+                <h3>Art categories</h3>
+                <p>Students can submit a wide range of visual pieces.</p>
+                <ul class="hero-card-list">
+                  <li>Sculpture</li>
+                  <li>Ceramics</li>
+                  <li>Mixed media</li>
+                  <li>Drawing</li>
+                  <li>Painting</li>
+                  <li>Photography</li>
+                  <li>Digital art</li>
+                  <li>Printmaking</li>
+                  <li>Fashion</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Writing categories</h3>
+                <p>Written responses may take many different forms.</p>
+                <ul class="hero-card-list">
+                  <li>Critical essay</li>
+                  <li>Dramatic script</li>
+                  <li>Poetry</li>
+                  <li>Humour</li>
+                  <li>Novel excerpt</li>
+                  <li>Short story</li>
+                  <li>Personal essay / memoir</li>
+                  <li>Journalistic piece</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">About</div>
+                <h2 class="section-title">Our objective &amp; contest details</h2>
+              </div>
+              <p class="section-description">
+                This contest encourages students to use their skills thoughtfully and respectfully to engage with Truth and Reconciliation.
+              </p>
+            </div>
+            <div class="about-grid">
+              <div>
+                <div class="about-block">
+                  <h3>Our objective</h3>
+                  <p>
+                    The contest creates space for students to explore the history and ongoing work of Truth and Reconciliation in Canada,
+                    using the languages of visual art and writing to raise awareness within our school community.
+                  </p>
+                </div>
+
+                <div class="about-block">
+                  <h3>Forms of submission &mdash; Art</h3>
+                  <p>Submissions may include (but are not limited to):</p>
+                  <ul class="about-list">
+                    <li>Sculptures and ceramics</li>
+                    <li>Mixed media pieces and printmaking</li>
+                    <li>Drawing, painting, and photography</li>
+                    <li>Digital art and fashion design</li>
+                  </ul>
+                  <p style="margin-top:0.45rem;font-size:0.86rem;color:var(--text-muted);">
+                    If you would like to submit a type of artwork that is not listed, please contact the organizers to confirm.
+                  </p>
+                </div>
+
+                <div class="about-block">
+                  <h3>Forms of submission &mdash; Writing</h3>
+                  <p>Writing entries may take many different forms, for example:</p>
+                  <ul class="about-list">
+                    <li>Analytical or critical essays</li>
+                    <li>Dramatic scripts and monologues</li>
+                    <li>Poetry or spoken-word style texts</li>
+                    <li>Humorous pieces and short fiction</li>
+                    <li>Personal essays, memoir pieces, or journalism</li>
+                  </ul>
+                  <p style="margin-top:0.45rem;font-size:0.86rem;color:var(--text-muted);">
+                    Other thoughtful formats are welcome; please reach out if you are unsure how your idea fits.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="about-block">
+                  <h3>Deadline</h3>
+                  <p>All submissions must be received by the cut-off time.</p>
+                  <div class="deadline-card">
+                    <span>June 6, 2025</span>
+                    <span>11:59&nbsp;PM &mdash; Online submission only</span>
+                  </div>
+                </div>
+
+                <div class="about-block">
+                  <h3>Basic guidelines</h3>
+                  <ol class="rules-list">
+                    <li>
+                      Submitting AI-generated images or writing as your own work is not allowed. Entries must be created by the student.
+                    </li>
+                    <li>
+                      Please research carefully and avoid stereotypes or cultural appropriation. For example, do not use Indigenous characters
+                      as generic symbols or decoration.
+                    </li>
+                    <li>
+                      If you are unsure whether your idea is appropriate, speak with a teacher or email the organizers for feedback.
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="about-block">
+                  <h3>Prizes</h3>
+                  <p>
+                    Selected entries will receive school recognition and a small prize. Details may vary by year and category.
+                  </p>
+                  <ul class="about-list">
+                    <li>Pinetree certificates of recognition</li>
+                    <li>Gift cards (amounts announced closer to the event)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMISSIONS -->
+      <section id="submissions">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Submissions</div>
+                <h2 class="section-title">Submit your art or writing</h2>
+              </div>
+              <p class="section-description">
+                Use the links below to submit your work. Each form will ask for your contact information and details about your piece.
+              </p>
+            </div>
+
+            <div class="cards-grid">
+              <div class="card">
+                <div>
+                  <h3>Art submissions</h3>
+                  <p>
+                    Upload images of your artwork and a short artist statement.
+                    Please ensure your photos clearly show your piece.
+                  </p>
+                </div>
+                <div class="card-footer">
+                  <!-- 把 href 替换成真实 Google Form 链接 -->
+                  <a class="btn" href="https://forms.gle/YOUR_ART_FORM_LINK" target="_blank" rel="noreferrer">
+                    Open art form
+                  </a>
+                  <small>1 entry per form &middot; edits allowed until deadline</small>
+                </div>
+              </div>
+
+              <div class="card">
+                <div>
+                  <h3>Writing submissions</h3>
+                  <p>
+                    Upload your writing as a PDF or text file. Please follow
+                    any length guidelines provided by your teacher or the organizers.
+                  </p>
+                </div>
+                <div class="card-footer">
+                  <!-- 把 href 替换成真实 Google Form 链接 -->
+                  <a class="btn" href="https://forms.gle/YOUR_WRITING_FORM_LINK" target="_blank" rel="noreferrer">
+                    Open writing form
+                  </a>
+                  <small>Include your name &amp; grade on the form</small>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+              If you have trouble accessing the forms or submitting your work,
+              please contact the organizers listed in the <a href="#contact" style="color:#2563eb;">Contact</a> section.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Gallery</div>
+                <h2 class="section-title">Highlights from our previous gallery</h2>
+              </div>
+              <p class="section-description">
+                A look back at a past gallery event featuring student work, guest speakers, and a certificate ceremony.
+              </p>
+            </div>
+
+            <div class="gallery-layout">
+              <div>
+                <div class="meta-block">
+                  <h3>Last in-person gallery</h3>
+                  <p>Date: June 20, 2024</p>
+                </div>
+                <div class="meta-block">
+                  <h3>Schedule</h3>
+                  <ul>
+                    <li>5:00 PM &mdash; Land acknowledgement</li>
+                    <li>5:05 PM &mdash; Welcome remarks</li>
+                    <li>5:10 PM &mdash; Guest introduction and overview of the contest</li>
+                    <li>5:45 PM &mdash; Certificate ceremony and photo time</li>
+                  </ul>
+                </div>
+                <div class="meta-block">
+                  <h3>Location</h3>
+                  <p>
+                    Pinetree Secondary School<br />
+                    Foyer
+                  </p>
+                </div>
+                <div class="meta-block">
+                  <h3>Event contacts (day-of)</h3>
+                  <p style="font-size:0.86rem;">
+                    If there is an urgent question during the event, please contact
+                    one of the organizers in person at the venue.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="gallery-grid">
+                  <!-- 下面这些是示意图块：你可以改成实际 img src -->
+                  <div class="gallery-item">
+                    <span>Opening remarks</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Student artwork</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Gallery overview</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Winning piece</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Community display</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Certificate ceremony</span>
+                  </div>
+                </div>
+                <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--text-muted);">
+                  Replace these placeholders with your own photos (for example,
+                  JPEG files from the previous gallery).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Contact</div>
+                <h2 class="section-title">Organizer contact information</h2>
+              </div>
+              <p class="section-description">
+                If you have questions about submissions, topics, or guidelines,
+                please reach out to the contest organizers.
+              </p>
+            </div>
+
+            <div class="contacts-grid">
+              <div class="contact-card">
+                <div class="contact-name">Angela Dai</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-adai@sd43.bc.ca">130-adai@sd43.bc.ca</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-name">Angelina Fu</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-afu@sd43.bc.ca">130-afu@sd43.bc.ca</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-name">Elsa Zhang</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-ezhang2@sd43.bc.ca">130-ezhang2@sd43.bc.ca</a>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+              For general questions, you can also speak with a teacher at Pinetree who is supporting the contest.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section id="blog">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Blog</div>
+                <h2 class="section-title">Updates &amp; announcements</h2>
+              </div>
+              <p class="section-description">
+                Use this space to share news about the contest, reminders, or reflections from organizers.
+              </p>
+            </div>
+
+            <div class="blog-list">
+              <article class="blog-card">
+                <h3>Call for submissions</h3>
+                <time datetime="2025-03-01">March 1, 2025</time>
+                <p>
+                  The contest is now open for entries from Pinetree students. Talk to your teachers
+                  about ideas and start planning your piece early.
+                </p>
+              </article>
+              <article class="blog-card">
+                <h3>Workshop opportunities</h3>
+                <time datetime="2025-04-01">April 1, 2025</time>
+                <p>
+                  Keep an eye out for upcoming workshops where you can learn
+                  more about Truth and Reconciliation and get feedback on your work.
+                </p>
+              </article>
+              <article class="blog-card">
+                <h3>Gallery event reminder</h3>
+                <time datetime="2025-06-10">June 10, 2025</time>
+                <p>
+                  Final pieces will be showcased at a school gallery event.
+                  Friends, families, and community members are welcome to attend.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            &copy; 2024 Pinetree Secondary School &middot; Truth &amp; Reconciliation Art &amp; Writing Contest
+          </div>
+        </div>
+        <div class="footer-ack">
+          We acknowledge that we live, learn, and create on the traditional, ancestral, and unceded
+          territory of the kʷikʷəƛ̓əm (Kwikwetlem First Nation). We are grateful to the kʷikʷəƛ̓əm
+          people who continue to care for these lands, the waters, and all that is above and below.
+        </div>
+        <div class="footer-bottom">
+          <span>Site maintained by Pinetree students.</span>
+          <a href="#top" style="color:#d1d5db;">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleNav() {
+      const links = document.getElementById("nav-links");
+      links.classList.toggle("is-open");
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pinetree Truth & Reconciliation Contest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --accent: #e06c2a;
+      --accent-soft: #ffe3d1;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-subtle: #e5e7eb;
+      --nav-height: 64px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top left, #fef3c7 0, #f5f5f7 36%, #e5e7eb 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Nav */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 245, 247, 0.85);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 40%;
+      background: linear-gradient(135deg, #f97316, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #111827;
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus::after {
+      width: 100%;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: #111827;
+      margin: 4px 0;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: rgba(254, 243, 199, 0.7);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #92400e;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-pill strong {
+      color: #111827;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: var(--accent);
+      color: #111827;
+      box-shadow: 0 10px 30px rgba(251, 146, 60, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(248, 113, 22, 0.48);
+      background: #fb923c;
+    }
+
+    .btn-outline {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(209, 213, 219, 1);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(228, 228, 231, 0.8);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-list {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      list-style: none;
+      margin-top: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.2rem 1rem;
+    }
+
+    .hero-card-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 3rem 0;
+    }
+
+    section:nth-of-type(odd) .section-inner {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .section-inner {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.8rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #6b7280;
+      letter-spacing: 0.08em;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* About section */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .about-block + .about-block {
+      margin-top: 1.25rem;
+    }
+
+    .about-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .about-block p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-list {
+      margin-top: 0.3rem;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .about-list li + li {
+      margin-top: 0.15rem;
+    }
+
+    .deadline-card {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      font-size: 0.9rem;
+    }
+
+    .deadline-card span {
+      font-weight: 500;
+    }
+
+    .rules-list {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 1.1rem;
+    }
+
+    .rules-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Submissions */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 1.2rem 1.2rem 1.1rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .card-footer small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery */
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 2rem;
+    }
+
+    .meta-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-block + .meta-block {
+      margin-top: 1.1rem;
+    }
+
+    .meta-block p,
+    .meta-block ul {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .meta-block ul {
+      padding-left: 1.1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #e5e7eb;
+      min-height: 120px;
+    }
+
+    .gallery-item span {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.6rem;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f9fafb;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Contact */
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .contact-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 1rem 1rem 0.9rem;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .contact-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-tag {
+      display: inline-flex;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #e5e7eb;
+      color: #374151;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-email a {
+      font-size: 0.86rem;
+      color: #2563eb;
+      word-break: break-all;
+    }
+
+    /* Blog */
+
+    .blog-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .blog-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      font-size: 0.87rem;
+    }
+
+    .blog-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .blog-card time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Footer */
+
+    .footer {
+      margin-top: 2.5rem;
+      padding: 1.8rem 0 2.2rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.92);
+      color: #e5e7eb;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-brand {
+      font-weight: 500;
+    }
+
+    .footer-ack {
+      max-width: 50rem;
+      color: #d1d5db;
+      font-size: 0.84rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .about-grid,
+      .gallery-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cards-grid,
+      .contacts-grid,
+      .blog-list,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        padding: 0.8rem 1.5rem 1rem;
+        background: rgba(245, 245, 247, 0.98);
+        border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+      }
+
+      .nav-mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-inner {
+        padding: 1.5rem 1.2rem;
+      }
+      .cards-grid,
+      .contacts-grid,
+      .blog-list,
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="nav-logo">
+          <div class="nav-pill">PT</div>
+          <div>
+            <div style="font-size: 0.75rem; color:#6b7280;">Pinetree Secondary School</div>
+            <div>Truth &amp; Reconciliation Contest</div>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-mobile-toggle" aria-label="Toggle navigation" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+          </button>
+          <div id="nav-links" class="nav-links">
+            <a href="#about">About</a>
+            <a href="#submissions">Submissions</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="#blog">Blog</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="badge">
+                <span class="badge-dot"></span>
+                Pinetree Truth &amp; Reconciliation Art &amp; Writing Contest
+              </div>
+              <h1 class="hero-title">
+                Student art &amp; writing in support of Truth and Reconciliation.
+              </h1>
+              <p class="hero-subtitle">
+                A school-wide contest inviting Pinetree students to reflect on Truth and Reconciliation in Canada through visual art and writing.
+              </p>
+              <div class="hero-meta">
+                <div class="hero-pill">
+                  <strong>Deadline</strong>
+                  <span>June&nbsp;6, 2025 &middot; 11:59&nbsp;PM</span>
+                </div>
+                <div class="hero-pill">
+                  <strong>Formats</strong>
+                  <span>Art &amp; Writing</span>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="#submissions" class="btn">Submit your work</a>
+                <a href="#gallery" class="btn btn-outline">View past gallery</a>
+              </div>
+              <div class="hero-note">
+                Questions about topics or cultural sensitivity? Please speak with a teacher
+                or contact the organizers listed on this page.
+              </div>
+            </div>
+            <aside class="hero-card">
+              <div>
+                <h3>Art categories</h3>
+                <p>Students can submit a wide range of visual pieces.</p>
+                <ul class="hero-card-list">
+                  <li>Sculpture</li>
+                  <li>Ceramics</li>
+                  <li>Mixed media</li>
+                  <li>Drawing</li>
+                  <li>Painting</li>
+                  <li>Photography</li>
+                  <li>Digital art</li>
+                  <li>Printmaking</li>
+                  <li>Fashion</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Writing categories</h3>
+                <p>Written responses may take many different forms.</p>
+                <ul class="hero-card-list">
+                  <li>Critical essay</li>
+                  <li>Dramatic script</li>
+                  <li>Poetry</li>
+                  <li>Humour</li>
+                  <li>Novel excerpt</li>
+                  <li>Short story</li>
+                  <li>Personal essay / memoir</li>
+                  <li>Journalistic piece</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">About</div>
+                <h2 class="section-title">Our objective &amp; contest details</h2>
+              </div>
+              <p class="section-description">
+                This contest encourages students to use their skills thoughtfully and respectfully to engage with Truth and Reconciliation.
+              </p>
+            </div>
+            <div class="about-grid">
+              <div>
+                <div class="about-block">
+                  <h3>Our objective</h3>
+                  <p>
+                    The contest creates space for students to explore the history and ongoing work of Truth and Reconciliation in Canada,
+                    using the languages of visual art and writing to raise awareness within our school community.
+                  </p>
+                </div>
+
+                <div class="about-block">
+                  <h3>Forms of submission &mdash; Art</h3>
+                  <p>Submissions may include (but are not limited to):</p>
+                  <ul class="about-list">
+                    <li>Sculptures and ceramics</li>
+                    <li>Mixed media pieces and printmaking</li>
+                    <li>Drawing, painting, and photography</li>
+                    <li>Digital art and fashion design</li>
+                  </ul>
+                  <p style="margin-top:0.45rem;font-size:0.86rem;color:var(--text-muted);">
+                    If you would like to submit a type of artwork that is not listed, please contact the organizers to confirm.
+                  </p>
+                </div>
+
+                <div class="about-block">
+                  <h3>Forms of submission &mdash; Writing</h3>
+                  <p>Writing entries may take many different forms, for example:</p>
+                  <ul class="about-list">
+                    <li>Analytical or critical essays</li>
+                    <li>Dramatic scripts and monologues</li>
+                    <li>Poetry or spoken-word style texts</li>
+                    <li>Humorous pieces and short fiction</li>
+                    <li>Personal essays, memoir pieces, or journalism</li>
+                  </ul>
+                  <p style="margin-top:0.45rem;font-size:0.86rem;color:var(--text-muted);">
+                    Other thoughtful formats are welcome; please reach out if you are unsure how your idea fits.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="about-block">
+                  <h3>Deadline</h3>
+                  <p>All submissions must be received by the cut-off time.</p>
+                  <div class="deadline-card">
+                    <span>June 6, 2025</span>
+                    <span>11:59&nbsp;PM &mdash; Online submission only</span>
+                  </div>
+                </div>
+
+                <div class="about-block">
+                  <h3>Basic guidelines</h3>
+                  <ol class="rules-list">
+                    <li>
+                      Submitting AI-generated images or writing as your own work is not allowed. Entries must be created by the student.
+                    </li>
+                    <li>
+                      Please research carefully and avoid stereotypes or cultural appropriation. For example, do not use Indigenous characters
+                      as generic symbols or decoration.
+                    </li>
+                    <li>
+                      If you are unsure whether your idea is appropriate, speak with a teacher or email the organizers for feedback.
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="about-block">
+                  <h3>Prizes</h3>
+                  <p>
+                    Selected entries will receive school recognition and a small prize. Details may vary by year and category.
+                  </p>
+                  <ul class="about-list">
+                    <li>Pinetree certificates of recognition</li>
+                    <li>Gift cards (amounts announced closer to the event)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMISSIONS -->
+      <section id="submissions">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Submissions</div>
+                <h2 class="section-title">Submit your art or writing</h2>
+              </div>
+              <p class="section-description">
+                Use the links below to submit your work. Each form will ask for your contact information and details about your piece.
+              </p>
+            </div>
+
+            <div class="cards-grid">
+              <div class="card">
+                <div>
+                  <h3>Art submissions</h3>
+                  <p>
+                    Upload images of your artwork and a short artist statement.
+                    Please ensure your photos clearly show your piece.
+                  </p>
+                </div>
+                <div class="card-footer">
+                  <!-- 把 href 替换成真实 Google Form 链接 -->
+                  <a class="btn" href="https://forms.gle/YOUR_ART_FORM_LINK" target="_blank" rel="noreferrer">
+                    Open art form
+                  </a>
+                  <small>1 entry per form &middot; edits allowed until deadline</small>
+                </div>
+              </div>
+
+              <div class="card">
+                <div>
+                  <h3>Writing submissions</h3>
+                  <p>
+                    Upload your writing as a PDF or text file. Please follow
+                    any length guidelines provided by your teacher or the organizers.
+                  </p>
+                </div>
+                <div class="card-footer">
+                  <!-- 把 href 替换成真实 Google Form 链接 -->
+                  <a class="btn" href="https://forms.gle/YOUR_WRITING_FORM_LINK" target="_blank" rel="noreferrer">
+                    Open writing form
+                  </a>
+                  <small>Include your name &amp; grade on the form</small>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+              If you have trouble accessing the forms or submitting your work,
+              please contact the organizers listed in the <a href="#contact" style="color:#2563eb;">Contact</a> section.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Gallery</div>
+                <h2 class="section-title">Highlights from our previous gallery</h2>
+              </div>
+              <p class="section-description">
+                A look back at a past gallery event featuring student work, guest speakers, and a certificate ceremony.
+              </p>
+            </div>
+
+            <div class="gallery-layout">
+              <div>
+                <div class="meta-block">
+                  <h3>Last in-person gallery</h3>
+                  <p>Date: June 20, 2024</p>
+                </div>
+                <div class="meta-block">
+                  <h3>Schedule</h3>
+                  <ul>
+                    <li>5:00 PM &mdash; Land acknowledgement</li>
+                    <li>5:05 PM &mdash; Welcome remarks</li>
+                    <li>5:10 PM &mdash; Guest introduction and overview of the contest</li>
+                    <li>5:45 PM &mdash; Certificate ceremony and photo time</li>
+                  </ul>
+                </div>
+                <div class="meta-block">
+                  <h3>Location</h3>
+                  <p>
+                    Pinetree Secondary School<br />
+                    Foyer
+                  </p>
+                </div>
+                <div class="meta-block">
+                  <h3>Event contacts (day-of)</h3>
+                  <p style="font-size:0.86rem;">
+                    If there is an urgent question during the event, please contact
+                    one of the organizers in person at the venue.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div class="gallery-grid">
+                  <!-- 下面这些是示意图块：你可以改成实际 img src -->
+                  <div class="gallery-item">
+                    <span>Opening remarks</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Student artwork</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Gallery overview</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Winning piece</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Community display</span>
+                  </div>
+                  <div class="gallery-item">
+                    <span>Certificate ceremony</span>
+                  </div>
+                </div>
+                <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--text-muted);">
+                  Replace these placeholders with your own photos (for example,
+                  JPEG files from the previous gallery).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Contact</div>
+                <h2 class="section-title">Organizer contact information</h2>
+              </div>
+              <p class="section-description">
+                If you have questions about submissions, topics, or guidelines,
+                please reach out to the contest organizers.
+              </p>
+            </div>
+
+            <div class="contacts-grid">
+              <div class="contact-card">
+                <div class="contact-name">Angela Dai</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-adai@sd43.bc.ca">130-adai@sd43.bc.ca</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-name">Angelina Fu</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-afu@sd43.bc.ca">130-afu@sd43.bc.ca</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-name">Elsa Zhang</div>
+                <div class="contact-tag">she / her</div>
+                <div class="contact-email">
+                  <a href="mailto:130-ezhang2@sd43.bc.ca">130-ezhang2@sd43.bc.ca</a>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+              For general questions, you can also speak with a teacher at Pinetree who is supporting the contest.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section id="blog">
+        <div class="container">
+          <div class="section-inner">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">Blog</div>
+                <h2 class="section-title">Updates &amp; announcements</h2>
+              </div>
+              <p class="section-description">
+                Use this space to share news about the contest, reminders, or reflections from organizers.
+              </p>
+            </div>
+
+            <div class="blog-list">
+              <article class="blog-card">
+                <h3>Call for submissions</h3>
+                <time datetime="2025-03-01">March 1, 2025</time>
+                <p>
+                  The contest is now open for entries from Pinetree students. Talk to your teachers
+                  about ideas and start planning your piece early.
+                </p>
+              </article>
+              <article class="blog-card">
+                <h3>Workshop opportunities</h3>
+                <time datetime="2025-04-01">April 1, 2025</time>
+                <p>
+                  Keep an eye out for upcoming workshops where you can learn
+                  more about Truth and Reconciliation and get feedback on your work.
+                </p>
+              </article>
+              <article class="blog-card">
+                <h3>Gallery event reminder</h3>
+                <time datetime="2025-06-10">June 10, 2025</time>
+                <p>
+                  Final pieces will be showcased at a school gallery event.
+                  Friends, families, and community members are welcome to attend.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            &copy; 2024 Pinetree Secondary School &middot; Truth &amp; Reconciliation Art &amp; Writing Contest
+          </div>
+        </div>
+        <div class="footer-ack">
+          We acknowledge that we live, learn, and create on the traditional, ancestral, and unceded
+          territory of the kʷikʷəƛ̓əm (Kwikwetlem First Nation). We are grateful to the kʷikʷəƛ̓əm
+          people who continue to care for these lands, the waters, and all that is above and below.
+        </div>
+        <div class="footer-bottom">
+          <span>Site maintained by Pinetree students.</span>
+          <a href="#top" style="color:#d1d5db;">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleNav() {
+      const links = document.getElementById("nav-links");
+      links.classList.toggle("is-open");
+    }
+  </script>
+</body>
+</html>

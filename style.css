@@ -1,0 +1,433 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f0ea;
+  color: #1f2933;
+  line-height: 1.7;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ========== LAYOUT ========== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Generic content width for “magazine” feel */
+.content-narrow {
+  max-width: 720px;
+}
+
+/* ========== NAV ========== */
+
+.site-header {
+  border-bottom: 1px solid #e0d4c5;
+  background: #f9f5ee;
+}
+
+.nav {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-title {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  font-size: 0.95rem;
+}
+
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #e76f51;
+  transition: width 0.18s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ========== HERO ========== */
+
+.hero {
+  background: linear-gradient(120deg, #e76f51 0%, #f4a261 40%, #f4f1eb 100%);
+  color: #111111;
+  padding: 64px 0 72px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-label {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  max-width: 28rem;
+  margin-bottom: 18px;
+}
+
+.hero-meta {
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.hero-meta span {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn.outline {
+  background: transparent;
+  color: #111111;
+}
+
+.hero-note {
+  font-size: 0.84rem;
+  max-width: 26rem;
+}
+
+/* Right side “poster” block */
+.hero-poster {
+  border-left: 3px solid #111111;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.hero-poster-title {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 8px;
+}
+
+.hero-poster-main {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.hero-poster-detail {
+  font-size: 0.85rem;
+}
+
+/* ========== SECTIONS ========== */
+
+.section {
+  padding: 56px 0;
+}
+
+.section-inner {
+  margin: 0 auto;
+}
+
+/* Different background “bands” */
+.section-cream {
+  background: #f7f1e6;
+}
+
+.section-sand {
+  background: #efe1cf;
+}
+
+.section-white {
+  background: #ffffff;
+}
+
+.section-deep {
+  background: #22313a;
+  color: #f9fafb;
+}
+
+/* Section headings with magazine bar */
+.section-heading {
+  border-left: 4px solid #e76f51;
+  padding-left: 10px;
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ========== TYPOGRAPHY ========== */
+
+p {
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+}
+
+ul {
+  margin-left: 18px;
+  margin-bottom: 10px;
+}
+
+li + li {
+  margin-top: 4px;
+}
+
+/* two-column split for some sections */
+.columns-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+/* ========== DEADLINE “STRIP” ========== */
+
+.deadline-strip {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.deadline-strip h2 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.deadline-strip p {
+  font-size: 1rem;
+}
+
+/* ========== SUBMISSIONS PAGE ========== */
+
+.submissions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.sub-block {
+  border-top: 2px solid #e76f51;
+  padding-top: 14px;
+}
+
+/* ========== GALLERY PAGE ========== */
+
+.gallery-intro p {
+  font-size: 0.96rem;
+}
+
+/* Masonry layout */
+.masonry {
+  column-count: 3;
+  column-gap: 18px;
+  margin-top: 20px;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 18px;
+}
+
+.masonry-item img {
+  width: 100%;
+  display: block;
+}
+
+.masonry-caption {
+  font-size: 0.8rem;
+  margin-top: 4px;
+  color: #4b5563;
+}
+
+/* ========== TEAM PAGE ========== */
+
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.team-group-title {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+
+.teacher-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.teacher-item + .teacher-item {
+  margin-top: 12px;
+}
+
+.teacher-name {
+  font-weight: 600;
+}
+
+.teacher-email {
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.tech-block {
+  border-top: 2px solid #e76f51;
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+/* ========== FOOTER ========== */
+
+.site-footer {
+  background: #1b2329;
+  color: #e5e7eb;
+  padding: 26px 0 32px;
+  border-top: 4px solid #e76f51;
+  font-size: 0.86rem;
+}
+
+.footer-top {
+  margin-bottom: 10px;
+}
+
+.footer-ack {
+  max-width: 780px;
+  color: #cdd3d9;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 880px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .submissions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero {
+    padding: 40px 0 48px;
+  }
+  .section {
+    padding: 40px 0;
+  }
+  .masonry {
+    column-count: 1;
+  }
+}
